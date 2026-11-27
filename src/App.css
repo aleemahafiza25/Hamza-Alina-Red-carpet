@@ -1,0 +1,5306 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap');
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.wedding-site {
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.opening-screen {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  background: #27090b;
+  overflow: hidden;
+}
+
+.opening-video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.tap-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  color: #f5dfb9;
+}
+
+.tap-text {
+  font-family: Georgia, serif;
+  font-size: 13px;
+  letter-spacing: 5px;
+  text-shadow: 0 2px 10px #000;
+}
+
+.tap-decoration {
+  font-size: 27px;
+}
+
+/* FIRST INVITATION PAGE */
+
+
+.invitation-page {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  background: #27090b;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Blurred background fills empty space */
+
+.invitation-background {
+  position: absolute;
+  inset: -20px;
+  background-image: url('/first-page-bg.png');
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  filter: blur(12px) brightness(0.55);
+  transform: scale(1.05);
+}
+
+/* Complete original image */
+
+.invitation-bg-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Names and text */
+
+.invitation-content {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  width: 70%;
+  max-width: 650px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(15px, 3vh, 30px);
+}
+
+
+.top-ornament,
+.bottom-ornament {
+  font-size: clamp(20px, 4vw, 30px);
+  color: #c49b68;
+}
+
+.invitation-subtitle {
+  font-size: clamp(10px, 1.5vw, 15px);
+  letter-spacing: clamp(2px, 0.5vw, 5px);
+  line-height: 1.8;
+  color: #e3c18f;
+}
+
+.invitation-content h1 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(45px, 8vw, 90px);
+  font-weight: 400;
+  line-height: 1.05;
+  color: #f0d3a4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+.ampersand {
+  font-size: 0.65em;
+  font-style: italic;
+  margin: 5px 0;
+}
+
+.invitation-description {
+  font-size: clamp(10px, 1.5vw, 15px);
+  letter-spacing: clamp(2px, 0.4vw, 4px);
+  line-height: 2;
+  color: #e3c18f;
+}
+
+/* TABLETS */
+
+@media (min-width: 600px) and (max-width: 1024px) {
+  .invitation-content {
+    width: 72%;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 599px) {
+  .invitation-page {
+    background-size: auto 100%;
+  }
+
+  .invitation-content {
+    width: 72%;
+    top: 52%;
+    gap: 18px;
+  }
+
+  .invitation-content h1 {
+    font-size: clamp(43px, 10vw, 65px);
+  }
+
+  .invitation-subtitle,
+  .invitation-description {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+}
+
+
+
+/* SCROLLABLE INVITATION PAGES */
+
+.wedding-site {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.invitation-pages {
+  width: 100%;
+}
+
+/* COUPLE PAGE */
+
+.couple-page {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 4.5% 3%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-image: url('/couple-bg.png');
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+.couple-paper {
+  width: 100%;
+  max-width: 650px;
+  min-height: 85vh;
+  padding: 125px 7% 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: #582b27;
+}
+
+/* HEADING */
+
+.couple-paper h2 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(30px, 5vw, 44px);
+  font-style: italic;
+  font-weight: 500;
+  margin-bottom: 35px;
+}
+
+/* PORTRAITS */
+
+.couple-photos {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+
+.couple-photo {
+  width: 44%;
+  aspect-ratio: 0.66;
+  overflow: hidden;
+  border: 2px solid #a98763;
+  border-radius: 50% 50% 3px 3px / 20% 20% 3px 3px;
+  background: #c5a77e;
+  padding: 3px;
+}
+
+.couple-photo img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+/* NAMES */
+
+.couple-names {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(10px, 4vw, 30px);
+  margin-top: 30px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(23px, 4vw, 34px);
+  font-style: italic;
+  color: #662e2c;
+}
+
+.couple-ampersand {
+  font-size: 0.85em;
+}
+
+/* OUR STORY */
+
+.story-heading {
+  width: 90%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.story-heading span {
+  flex: 1;
+  height: 1px;
+  background: #a98763;
+}
+
+.story-heading h3 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(23px, 4vw, 30px);
+  font-style: italic;
+  font-weight: 500;
+}
+
+.couple-story {
+  max-width: 380px;
+  margin-top: 18px;
+  font-family: Georgia, serif;
+  font-size: clamp(13px, 2vw, 16px);
+  line-height: 1.55;
+  color: #50332d;
+}
+
+.story-ornament {
+  margin-top: 25px;
+  color: #986b48;
+  font-size: 22px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+  .couple-page {
+    min-height: 100svh;
+    padding: 3% 2%;
+  }
+
+  .couple-paper {
+    min-height: 90svh;
+    padding: 45px 7% 30px;
+  }
+
+  .couple-paper h2 {
+    margin-bottom: 18px;
+  }
+
+  .couple-photos {
+    gap: 9px;
+  }
+
+  .couple-photo {
+    width: 46%;
+  }
+
+  .couple-names {
+    margin-top: 20px;
+  }
+
+  .story-heading {
+    margin-top: 23px;
+  }
+
+  .couple-story {
+    margin-top: 14px;
+  }
+}
+
+@media (max-height: 650px) {
+  .couple-paper {
+    padding-top: 25px;
+    padding-bottom: 20px;
+  }
+
+  .couple-paper h2 {
+    margin-bottom: 18px;
+  }
+
+  .couple-photo {
+    max-height: 210px;
+  }
+}
+
+
+/* CONTINUOUS PAGE LAYOUT */
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+.wedding-site,
+.invitation-pages {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  display: block;
+  overflow-x: clip;
+}
+
+.invitation-page,
+.couple-page {
+  margin: 0 !important;
+  border: 0;
+  display: flex;
+}
+
+/* PAGE 1 */
+
+.invitation-page {
+  width: 100%;
+  height: 100svh;
+  min-height: 600px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* PAGE 2 */
+
+.couple-page {
+  width: 100%;
+  min-height: 100svh;
+  padding: 0;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+/* Keep parchment spacing inside the page */
+
+.couple-paper {
+  margin: 0;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .invitation-page {
+    min-height: 100svh;
+  }
+
+  .couple-page {
+    padding: 0;
+  }
+}
+
+
+/* FIRST PAGE FULL-SCREEN BACKGROUND */
+
+.invitation-page {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  background: #27090b;
+}
+
+/* Background image fills the complete page */
+
+.invitation-bg-image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Keep invitation text above the artwork */
+
+.invitation-content {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  width: 70%;
+  max-width: 650px;
+  text-align: center;
+}
+
+.couple-paper {
+  width: 100%;
+  max-width: 650px;
+  min-height: 85vh;
+  padding: 50px 7% 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: #582b27;
+}
+
+
+.couple-photos {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  aspect-ratio: 1 / 1.12;
+}
+
+.couple-frame-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.portrait-image {
+  position: absolute;
+  top: 22%;
+  width: 39%;
+  height: 53%;
+  overflow: hidden;
+  z-index: 1;
+  border-radius: 70px 70px 0 0;
+  overflow: hidden;
+}
+
+.groom-image {
+  left: 8%;
+}
+
+.bride-image {
+  right: 8%;
+}
+
+.portrait-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 600px) {
+  .couple-photos {
+    width: 100%;
+  }
+}
+
+
+@media (max-width: 600px) {
+
+  /* Bring names closer to the flower */
+  .couple-names {
+    margin-top: 0px;
+    font-size: 29px;
+  }
+
+  /* Move Our Story upwards */
+  .story-heading {
+    margin-top: 2px;
+  }
+
+  /* Bring paragraph closer to heading */
+  .couple-story {
+    margin-top: 1px;
+    font-size: 17px;
+    line-height: 1.4;
+  }
+
+  /* Final decorative divider */
+  .story-ornament {
+    margin-top: 1px;
+  }
+}
+
+
+
+/* FINAL COUPLE PAGE SPACING FIX */
+
+@media (max-width: 600px) {
+
+  .couple-names {
+    margin-top: -70px !important;
+    position: relative;
+    z-index: 3;
+  }
+
+  .story-heading {
+    margin-top: 20px !important;
+  }
+
+  .couple-story {
+    margin-top: 12px !important;
+  }
+
+  .story-ornament {
+    margin-top: 18px !important;
+  }
+
+}
+
+
+/* @media (max-width: 600px) {
+  .portrait-image {
+    border-radius: 55px 55px 0 0;
+  }
+} */
+
+
+/* PAGE 3 - FORMAL INVITATION */
+
+.formal-invitation {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  background-image: url('/invite-bg.png');
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 10%;
+  box-sizing: border-box;
+}
+
+.formal-content {
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  color: #653333;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.formal-top-ornament,
+.formal-bottom-ornament {
+  color: #956c43;
+  font-size: 23px;
+}
+
+.formal-content h2 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(32px, 6vw, 43px);
+  font-style: italic;
+  font-weight: 500;
+  margin: 24px 0 32px;
+}
+
+.formal-blessing {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(19px, 3.5vw, 23px);
+  line-height: 1.4;
+  margin-bottom: 25px;
+}
+
+.formal-message {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(18px, 3.5vw, 22px);
+  line-height: 1.5;
+  margin-bottom: 25px;
+}
+
+.formal-names {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(32px, 7vw, 43px);
+  font-weight: 400;
+  margin: 0 0 25px;
+}
+
+@media (max-width: 600px) {
+  .formal-invitation {
+    padding: 30px 9%;
+  }
+
+  .formal-content h2 {
+    margin: 20px 0 25px;
+  }
+
+  .formal-blessing {
+    margin-bottom: 20px;
+  }
+
+  .formal-message {
+    margin-bottom: 22px;
+  }
+}
+
+
+/* FORMAL INVITATION TYPOGRAPHY */
+
+.formal-content {
+  font-family: 'EB Garamond', Georgia, serif !important;
+  color: #663b35;
+  text-align: center;
+}
+
+/* You are Invited */
+
+.formal-content h2 {
+  font-family: 'EB Garamond', Georgia, serif !important;
+  font-size: clamp(29px, 6vw, 36px);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.5px;
+  margin: 20px 0 32px;
+}
+
+/* Blessing */
+
+.formal-blessing {
+  font-family: 'EB Garamond', Georgia, serif !important;
+  font-size: clamp(18px, 4vw, 21px);
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.35;
+  margin-bottom: 22px;
+}
+
+/* Invitation message */
+
+.formal-message {
+  font-family: 'EB Garamond', Georgia, serif !important;
+  font-size: clamp(18px, 4vw, 21px);
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.3;
+  margin-bottom: 23px;
+}
+
+/* Bride and groom names */
+
+.formal-names {
+  font-family: 'EB Garamond', Georgia, serif !important;
+  font-size: clamp(29px, 6vw, 36px);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.5px;
+  color: #713b35;
+  margin: 0 0 22px;
+}
+
+.formal-content h2 {
+  font-size: clamp(36px, 7vw, 44px);
+}
+
+.formal-blessing {
+  font-size: clamp(22px, 4.5vw, 25px);
+  line-height: 1.4;
+}
+
+.formal-message {
+  font-size: clamp(21px, 4.5vw, 24px);
+  line-height: 1.4;
+}
+
+.formal-names {
+  font-size: clamp(37px, 7vw, 44px);
+  font-style: italic;
+  font-weight: 400;
+}
+
+
+/* =================================
+   PAGE 4 - WEDDING DATE REVEAL
+================================= */
+
+.date-reveal-page {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 600px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+
+  background-image: url('/date-bg.png');
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* =================================
+   HEADING
+================================= */
+
+.date-heading {
+  position: absolute;
+  top: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 85%;
+  text-align: center;
+  z-index: 3;
+}
+
+.date-heading h2 {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: clamp(34px, 7vw, 45px);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.1;
+  color: #71352e;
+}
+
+/* =================================
+   SCRATCH CARD
+================================= */
+
+.scratch-card {
+  position: absolute;
+
+  /* Align with the inner burgundy frame */
+  top: 32%;
+  left: 1%;
+  width: 68%;
+  height: 25%;
+  overflow: hidden;
+  border-radius: 5px;
+}
+
+/* Date underneath the pattern */
+
+.revealed-date {
+  position: absolute;
+  inset: 0;
+  border-radius: 37px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  
+  text-align: center;
+  color: #71352e;
+  background: #e9cf9e;
+
+  font-family: 'EB Garamond', Georgia, serif;
+}
+
+.revealed-date-label {
+  font-size: clamp(12px, 2.5vw, 16px);
+  letter-spacing: 2px;
+}
+
+.revealed-date strong {
+  font-size: clamp(28px, 6vw, 42px);
+  font-style: italic;
+  font-weight: 500;
+}
+
+.revealed-date-ornament {
+  color: #a17848;
+  font-size: 23px;
+}
+
+/* =================================
+   PASHMINA SCRATCH LAYER
+================================= */
+
+.pashmina-canvas {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  cursor: crosshair;
+  touch-action: none;
+  z-index: 2;
+}
+
+/* =================================
+   INSTRUCTION BELOW CARD
+================================= */
+
+.scratch-hint {
+  position: absolute;
+  top: 60%;
+  left: 0;
+  width: 100%;
+
+  text-align: center;
+
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: clamp(17px, 3.5vw, 21px);
+  font-style: italic;
+
+  color: #71352e;
+}
+
+/* =================================
+   MOBILE RESPONSIVENESS
+================================= */
+
+@media (max-width: 600px) {
+
+  .date-reveal-page {
+    min-height: 600px;
+  }
+
+  .date-heading {
+    top: 15%;
+    width: 88%;
+  }
+
+  .date-heading h2 {
+    font-size: clamp(29px, 8vw, 37px);
+  }
+
+  .scratch-card {
+    top: 32%;
+    left: 16%;
+    width: 68%;
+    height: 25%;
+  }
+
+  .scratch-hint {
+    top: 60%;
+    font-size: 18px;
+    padding: 0 10px;
+  }
+
+}
+
+/* SHORT MOBILE SCREENS */
+
+@media (max-height: 650px) {
+  .date-heading {
+    top: 17%;
+  }
+
+  .scratch-card {
+    top: 30%;
+    height: 27%;
+  }
+
+  .scratch-hint {
+    top: 59%;
+  }
+}
+
+
+/* SCRATCH CARD: ALIGN INSIDE THE ORNATE FRAME */
+
+.scratch-card {
+  position: absolute;
+  top: 35.5%;
+  left: 12%;
+  width: 76%;
+  height: 40%;
+
+  overflow: hidden;
+  border-radius: 0;
+  z-index: 2;
+}
+
+/* Pashmina texture */
+
+.pashmina-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: crosshair;
+  touch-action: none;
+  z-index: 2;
+}
+
+/* Wedding date underneath */
+
+.revealed-date {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: #e9cf9e;
+  text-align: center;
+  color: #71352e;
+}
+
+/* Mobile positioning */
+
+@media (max-width: 600px) {
+  .scratch-card {
+    top: 35.5%;
+    left: 12%;
+    width: 76%;
+    height: 40%;
+  }
+}
+
+.scratch-card {
+  position: absolute;
+  top: 35.5%;
+  left: 12%;
+  width: 76%;
+  height: 30%;
+  overflow: hidden;
+  border-radius: 0;
+  z-index: 2;
+  margin-top: 40px;
+}
+
+@media (max-width: 600px) {
+  .scratch-card {
+    top: 35%;
+    left: 11%;
+    width: 77%;
+    height: 31.5%;
+  }
+}
+
+
+/* HIBISCUS PETAL CELEBRATION */
+
+
+/* FULL PAGE PETAL CELEBRATION */
+
+.date-reveal-page .petal-rain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.date-reveal-page .hibiscus-petal {
+  position: absolute;
+  top: -35px;
+
+  width: 19px;
+  height: 29px;
+
+  background: linear-gradient(
+    135deg,
+    #e77a70,
+    #a52c32 55%,
+    #65151f
+  );
+
+  border-radius: 85% 10% 75% 15%;
+
+  opacity: 0;
+
+  animation: hibiscus-fall linear infinite;
+}
+
+@keyframes hibiscus-fall {
+  0% {
+    transform: translate3d(0, -35px, 0) rotate(0deg);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.95;
+  }
+
+  50% {
+    transform: translate3d(var(--drift), 50vh, 0) rotate(240deg);
+    opacity: 0.9;
+  }
+
+  100% {
+    transform: translate3d(
+      calc(var(--drift) * -1),
+      105vh,
+      0
+    ) rotate(600deg);
+    opacity: 0;
+  }
+}
+
+.scratch-hint {
+  position: absolute;
+  top: 73%;
+  left: 0;
+  width: 100%;
+  text-align: center;
+
+  font-family: 'EB Garamond', serif;
+  font-size: 23px;
+  font-style: italic;
+  letter-spacing: 1px;
+  color: #71352e;
+}
+
+@media (max-width: 600px) {
+  .scratch-hint {
+    top: 73%;
+    font-size: 22px;
+  }
+}
+
+
+/* COMPACT WEDDING COUNTDOWN */
+
+.countdown-section {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 35px 0;
+  background: #2b090b;
+}
+
+
+
+.countdown-paper {
+  width: 88%;
+  max-width: 340px;
+  padding: 22px 12px;
+
+  background: transparent;
+  border: none;
+  box-shadow: none;
+
+  text-align: center;
+  color: #71352e;
+}
+
+.countdown-paper h2 {
+  font-family: 'EB Garamond', serif;
+  font-size: 27px;
+  font-style: italic;
+  font-weight: 500;
+  margin: 10px 0 20px;
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.countdown-box {
+  background: #f7e8ce;
+  border: 1px solid #b58a64;
+  padding: 8px 2px;
+}
+
+.countdown-box strong {
+  font-family: 'EB Garamond', serif;
+  font-size: 27px;
+  font-weight: 500;
+}
+
+.countdown-box span {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-size: 12px;
+}
+
+.countdown-ornament,
+.countdown-bottom-ornament {
+  color: #946c42;
+  font-size: 18px;
+}
+
+.countdown-bottom-ornament {
+  margin-top: 12px;
+}
+
+@media (max-width: 420px) {
+  .countdown-section {
+    padding: 20px 0;
+  }
+
+}
+
+/* REMOVE ALL SPACE BETWEEN INVITATION PAGES */
+
+.invitation-pages {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.invitation-pages > section {
+  margin: 0;
+  flex-shrink: 0;
+}
+
+/* Remove default section spacing */
+.date-reveal-page,
+.formal-invitation,
+.countdown-section,
+.couple-page {
+  margin-bottom: 0;
+  margin-top: 0;
+}
+
+/* Countdown section */
+.countdown-section {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+
+/* =================================
+   PAGE 6 - OTHER FUNCTIONS
+================================= */
+
+.functions-page {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  padding: 0;
+
+  background-image: url('/functions-bg.png');
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.functions-content {
+  width: 82%;
+  max-width: 400px;
+  padding: 0;
+  color: #642d29;
+  text-align: center;
+}
+
+.functions-content h2 {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: clamp(31px, 7vw, 40px);
+  font-weight: 500;
+  font-style: italic;
+  margin: 0 0 35px;
+}
+
+/* FUNCTION LIST */
+
+.functions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  text-align: left;
+}
+
+.function-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* BURGUNDY ICON MEDALLIONS */
+
+.function-icon {
+  flex-shrink: 0;
+  width: 62px;
+  height: 62px;
+
+  background: #701b20;
+  border: 2px solid #bd9254;
+  border-radius: 38%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #e8c98e;
+}
+
+/* FUNCTION TEXT */
+
+.function-details {
+  min-width: 0;
+}
+
+.function-details h3 {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: clamp(23px, 5vw, 29px);
+  font-style: italic;
+  font-weight: 500;
+  margin: 0 0 3px;
+}
+
+.function-details p {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: clamp(14px, 3vw, 17px);
+  line-height: 1.3;
+  margin: 0;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .functions-content {
+    width: 82%;
+  }
+
+  .functions-content h2 {
+    margin-bottom: 29px;
+  }
+
+  .functions-list {
+    gap: 22px;
+  }
+
+  .function-icon {
+    width: 54px;
+    height: 54px;
+  }
+
+  .function-item {
+    gap: 13px;
+  }
+}
+
+
+/* =================================
+   PAGE 8 - VENUE & LOCATION
+================================= */
+
+.venue-page {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  padding: 0;
+
+  background-image: url('/venue-bg.png');
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.venue-content {
+  width: 84%;
+  max-width: 400px;
+  text-align: center;
+  color: #632d27;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* HEADING */
+
+.venue-heading {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: clamp(30px, 7vw, 40px);
+  font-style: italic;
+  font-weight: 500;
+  margin: 0 0 25px;
+}
+
+/* LOCATION ICON */
+
+.venue-pin {
+  width: 43px;
+  height: 43px;
+  border: 1.5px solid #b38a50;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #70201e;
+  font-size: 21px;
+  margin-bottom: 15px;
+}
+
+/* VENUE NAME */
+
+.venue-name {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: clamp(27px, 6vw, 34px);
+  font-style: italic;
+  font-weight: 500;
+  margin: 0 0 3px;
+}
+
+.venue-address {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 20px;
+  margin: 0 0 22px;
+}
+
+/* MAP */
+
+.venue-map {
+  width: 100%;
+  height: 145px;
+  overflow: hidden;
+  border: 4px solid #fff0d5;
+  border-radius: 12px;
+  box-shadow: 0 3px 9px rgba(65, 30, 15, 0.2);
+  margin-bottom: 23px;
+}
+
+.venue-map iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* DIRECTIONS BUTTON */
+
+.directions-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  padding: 11px 27px;
+  border-radius: 40px;
+
+  background: #70201e;
+  border: 1px solid #c59b60;
+
+  color: #f5dfb7;
+  text-decoration: none;
+
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 19px;
+  font-style: italic;
+
+  box-shadow: 0 3px 7px rgba(60, 20, 15, 0.2);
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .venue-content {
+    width: 82%;
+  }
+
+  .venue-heading {
+    margin-bottom: 22px;
+  }
+
+  .venue-map {
+    height: 125px;
+  }
+
+  .directions-button {
+    font-size: 18px;
+    padding: 10px 24px;
+  }
+}
+
+.venue-map {
+  width: 100%;
+  height: 190px;
+  overflow: hidden;
+  border: 4px solid #fff0d5;
+  border-radius: 12px;
+  box-shadow: 0 3px 9px rgba(65, 30, 15, 0.2);
+  margin-bottom: 23px;
+}
+
+@media (max-width: 600px) {
+  .venue-map {
+    height: 165px;
+  }
+}
+
+
+/* =================================
+   FINAL PAGE - THANK YOU
+================================= */
+
+.thankyou-page {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  padding: 0;
+
+  background-image: url('/thankyou-bg.png');
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* CONTENT INSIDE THE BURGUNDY ARCH */
+
+.thankyou-content {
+  position: relative;
+  width: 76%;
+  max-width: 340px;
+  margin-top: 2%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
+  color: #e8c58b;
+}
+
+/* ORNAMENTS */
+
+.thankyou-ornament,
+.thankyou-bottom-ornament {
+  font-family: 'EB Garamond', serif;
+  font-size: 23px;
+  color: #d8b16f;
+}
+
+/* HEADING */
+
+.thankyou-content h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(38px, 9vw, 52px);
+  font-weight: 400;
+  margin: 12px 0 28px;
+  color: #f0d29a;
+}
+
+/* MESSAGE */
+
+.thankyou-message {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: clamp(16px, 3.8vw, 19px);
+  line-height: 1.6;
+  margin: 0 0 20px;
+  color: #e8cda0;
+}
+
+/* COUPLE NAMES */
+
+.thankyou-names {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(29px, 7vw, 39px);
+  color: #edcc8e;
+  margin-top: 15px;
+}
+
+/* BOTTOM ORNAMENT */
+
+.thankyou-bottom-ornament {
+  margin-top: 20px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+  .thankyou-content {
+    width: 76%;
+  }
+
+  .thankyou-content h2 {
+    margin-bottom: 23px;
+  }
+
+  .thankyou-message {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+}
+
+/* SHORT SCREENS */
+
+@media (max-height: 650px) {
+  .thankyou-content {
+    transform: scale(0.85);
+  }
+}
+
+
+.thankyou-content .reveal-item {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.thankyou-visible .thankyou-ornament {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.1s;
+}
+
+.thankyou-visible .thankyou-heading {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.5s;
+}
+
+.thankyou-visible .thankyou-message:nth-of-type(1) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.9s;
+}
+
+.thankyou-visible .thankyou-message:nth-of-type(2) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 1.3s;
+}
+
+.thankyou-visible .thankyou-names {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 1.7s;
+}
+
+.thankyou-visible .thankyou-bottom-ornament {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 2.1s;
+}
+
+/* Reusable scroll reveal animation */
+
+.reveal-container > * {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+
+.reveal-visible > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Reveal each text element one after another */
+
+.reveal-visible > *:nth-child(1) {
+  transition-delay: 0.1s;
+}
+
+.reveal-visible > *:nth-child(2) {
+  transition-delay: 0.5s;
+}
+
+.reveal-visible > *:nth-child(3) {
+  transition-delay: 0.9s;
+}
+
+.reveal-visible > *:nth-child(4) {
+  transition-delay: 1.3s;
+}
+
+.reveal-visible > *:nth-child(5) {
+  transition-delay: 1.7s;
+}
+
+.reveal-visible > *:nth-child(6) {
+  transition-delay: 2.1s;
+}
+
+.reveal-visible > *:nth-child(7) {
+  transition-delay: 2.5s;
+}
+
+
+/* =================================
+   FIRST PAGE: ROYAL INVITATION
+================================= */
+
+.invitation-content {
+  top: 49% !important;
+  width: 82%;
+  max-width: 650px;
+  gap: clamp(13px, 2.2vh, 22px);
+}
+
+/* BISMILLAH */
+
+.bismillah {
+  font-family: 'Noto Naskh Arabic', serif;
+  font-size: clamp(22px, 5vw, 30px);
+  font-weight: 500;
+  line-height: 1.8;
+  color: #f1d19a;
+  direction: rtl;
+  margin-bottom: 2px;
+}
+
+/* TOP ORNAMENT */
+
+.top-ornament {
+  font-size: 25px;
+  color: #d4a85e;
+}
+
+/* FAMILY INVITATION */
+
+.invitation-subtitle {
+  font-family: 'EB Garamond', serif;
+  font-size: clamp(11px, 2vw, 15px);
+  letter-spacing: 3px;
+  line-height: 1.8;
+  color: #e8c991;
+}
+
+/* COUPLE NAMES */
+
+.invitation-content h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(52px, 11vw, 76px);
+  font-weight: 400;
+  line-height: 0.95;
+  color: #f4d8a8;
+  margin: 5px 0;
+}
+
+.invitation-content .ampersand {
+  font-size: 0.55em;
+  margin: 7px 0;
+}
+
+/* INVITATION MESSAGE */
+
+.invitation-description {
+  font-family: 'EB Garamond', serif;
+  font-size: clamp(12px, 2vw, 15px);
+  letter-spacing: 3px;
+  line-height: 2;
+  color: #e8c991;
+}
+
+/* BOTTOM ORNAMENT */
+
+.bottom-ornament {
+  font-size: 25px;
+  color: #d4a85e;
+}
+
+/* MOBILE */
+
+@media (max-width: 599px) {
+  .invitation-content {
+    width: 84%;
+    top: 49% !important;
+    gap: 13px;
+  }
+
+  .bismillah {
+    font-size: 25px;
+  }
+
+  .invitation-content h1 {
+    font-size: clamp(51px, 13vw, 65px);
+  }
+
+  .invitation-subtitle,
+  .invitation-description {
+    font-size: 11px;
+    letter-spacing: 2.5px;
+  }
+}
+
+/* FIRST PAGE SCROLL INDICATOR */
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+
+  color: #e8c58b;
+  font-family: 'EB Garamond', serif;
+  font-size: 10px;
+  letter-spacing: 3px;
+  white-space: nowrap;
+
+  animation: scroll-pulse 2s ease-in-out infinite;
+}
+
+.scroll-arrow {
+  font-size: 25px;
+  line-height: 1;
+  animation: arrow-down 1.3s ease-in-out infinite;
+}
+
+@keyframes scroll-pulse {
+  0%, 100% { opacity: 0.65; }
+  50% { opacity: 1; }
+}
+
+@keyframes arrow-down {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+/* WEDDING DATE TEXT SIZE */
+
+.revealed-date-label {
+  font-size: clamp(15px, 3vw, 19px);
+  letter-spacing: 3px;
+}
+
+.revealed-date strong {
+  font-size: clamp(36px, 8vw, 50px);
+  font-weight: 500;
+}
+
+
+.person-name {
+  display: block;
+}
+
+.invitation-content h1 .parent-name {
+  font-family: Georgia, serif;
+  font-size: clamp(11px, 1.5vw, 15px);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 1.5px;
+  line-height: 1.5;
+  color: #e3c18f;
+  margin-top: 4px;
+}
+
+/* =================================
+   HAMZA & ALINA - MAIN INVITATION
+================================= */
+
+.invitation-content h1.invitation-names {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(42px, 9vw, 60px);
+  font-weight: 400;
+  line-height: 1;
+  color: #f4d8a8;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  margin: 8px 0;
+  text-align: center;
+
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* Bride and groom names */
+
+.invitation-content .person-name {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1em;
+  font-weight: 400;
+  line-height: 1.05;
+  color: #f4d8a8;
+  white-space: nowrap;
+}
+
+/* Father's names */
+
+.invitation-content .parent-name {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-size: clamp(12px, 1.8vw, 15px);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 1.2px;
+  line-height: 1.5;
+  color: #e3c18f;
+  margin-top: 4px;
+}
+
+.invitation-content .person-name2{
+font-size: 1.1em;
+}
+/* Ampersand */
+
+.invitation-content .ampersand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.75em;
+  font-style: italic;
+  font-weight: 600;
+  color: #e8c991;
+  margin: 7px 0;
+  line-height: 1;
+  text-shadow: 0 1px 5px rgba(232, 201, 145, 0.25);
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 599px) {
+
+  .invitation-content h1.invitation-names {
+    font-size: clamp(36px, 9vw, 46px);
+    line-height: 1;
+    margin: 8px 0;
+  }
+
+  .invitation-content .person-name {
+    font-size: 1em;
+  }
+
+  .invitation-content .parent-name {
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-top: 3px;
+  }
+
+  .invitation-content .ampersand {
+    font-size: 0.55em;
+    margin: 8px 0;
+  }
+
+}
+
+
+/* =========================================
+   PAGE 4: SCRATCH CARD + COUNTDOWN
+   FINAL LAYOUT
+========================================= */
+
+.date-reveal-page {
+  position: relative !important;
+  width: 100%;
+  height: auto !important;
+  min-height: 100svh;
+  margin: 0;
+  padding: 65px 0 45px;
+  overflow: visible !important;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+
+  background-image: url('/date-bg.png');
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* HEADING */
+
+.date-reveal-page .date-heading {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  transform: none !important;
+
+  width: 88%;
+  margin: 0 auto 20px;
+  text-align: center;
+  z-index: 3;
+}
+
+.date-heading h2 {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: clamp(29px, 7vw, 40px);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.1;
+  color: #71352e;
+}
+
+/* SCRATCH INSTRUCTION */
+
+.date-reveal-page .scratch-hint {
+  position: static !important;
+  width: 100%;
+  margin-top: 12px;
+  text-align: center;
+
+  font-family: 'EB Garamond', serif;
+  font-size: 19px;
+  font-style: italic;
+  color: #71352e;
+}
+
+/* SCRATCH BOARD */
+
+.date-reveal-page .scratch-card {
+  position: relative !important;
+
+  top: auto !important;
+  left: auto !important;
+
+  width: 76%;
+  max-width: 340px;
+
+  /* Reduced board height */
+  height: clamp(190px, 27vh, 230px);
+
+  margin: 0 auto;
+  padding: 0;
+
+  overflow: hidden;
+  border-radius: 0;
+  z-index: 2;
+  flex-shrink: 0;
+}
+
+/* REVEALED DATE */
+
+.date-reveal-page .revealed-date {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+
+  background: #e9cf9e;
+  text-align: center;
+  color: #71352e;
+}
+
+/* SCRATCH IMAGE: EXACT SAME SIZE AS BOARD */
+
+.date-reveal-page .pashmina-canvas {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+  display: block;
+
+  z-index: 2;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+/* COUNTDOWN: ALWAYS BELOW SCRATCH BOARD */
+
+.date-reveal-page .countdown-section {
+  position: relative !important;
+
+  order: 3;
+  width: 100%;
+  margin: 20px auto 0;
+  padding: 15px 15px 25px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: transparent !important;
+  background-image: none !important;
+}
+
+/* REMOVE OLD COUNTDOWN BACKGROUND */
+
+.date-reveal-page .countdown-carpet,
+.date-reveal-page .countdown-paper {
+  width: 100%;
+  max-width: 340px;
+
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* COUNTDOWN HEADING */
+
+.date-reveal-page .countdown-paper h2 {
+  font-family: 'EB Garamond', serif;
+  font-size: 27px;
+  font-style: italic;
+  font-weight: 500;
+  color: #71352e;
+  margin: 10px 0 18px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+  .date-reveal-page {
+    padding-top: 55px;
+    padding-bottom: 35px;
+    min-height: 100svh;
+  }
+
+  .date-reveal-page .date-heading {
+    width: 88%;
+    margin-bottom: 18px;
+  }
+
+  .date-heading h2 {
+    font-size: clamp(29px, 8vw, 36px);
+  }
+
+  .date-reveal-page .scratch-card {
+    width: 77%;
+    height: clamp(185px, 27vh, 220px);
+  }
+
+  .date-reveal-page .countdown-section {
+    margin-top: 18px;
+    padding: 12px 15px 25px;
+  }
+
+}
+
+/* SHORT MOBILE SCREENS */
+
+@media (max-height: 650px) {
+  .date-reveal-page .scratch-card {
+    height: 185px;
+  }
+}
+
+
+/* ==========================================
+   DATE PAGE: CENTRE BEFORE, MOVE UP AFTER
+========================================== */
+
+.date-reveal-page {
+  position: relative !important;
+  width: 100%;
+  height: 100svh !important;
+  min-height: 600px;
+  padding: 0 !important;
+  overflow: hidden !important;
+
+  background-image: url('/date-bg.png') !important;
+  background-size: 100% 100% !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+
+/* KEEP HEADING IN THE SAME POSITION */
+
+.date-reveal-page .date-heading {
+  position: absolute !important;
+  top: 14% !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: 88%;
+  margin: 0 !important;
+  text-align: center;
+  z-index: 3;
+}
+
+/* SCRATCH BOARD: CENTRE BEFORE REVEAL */
+
+.date-reveal-page .scratch-card {
+  position: absolute !important;
+
+  top: 50% !important;
+  left: 50% !important;
+
+  transform: translate(-50%, -50%) !important;
+
+  width: 77%;
+  max-width: 340px;
+  height: clamp(185px, 27vh, 220px);
+
+  margin: 0 !important;
+  padding: 0;
+  overflow: hidden;
+  z-index: 2;
+
+  transition:
+    top 0.8s ease,
+    transform 0.8s ease;
+}
+
+/* AFTER REVEAL: MOVE BOARD UP */
+
+
+/* AFTER REVEAL: MOVE BOARD UP ONLY */
+
+.date-reveal-page.date-revealed .scratch-card {
+  top: 46% !important;
+  left: 50% !important;
+
+  transform: translate(-50%, -50%) !important;
+}
+
+
+/* KEEP SCRATCH IMAGE EXACTLY THE BOARD SIZE */
+
+.date-reveal-page .pashmina-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* COUNTDOWN HIDDEN UNTIL REVEAL */
+
+.date-reveal-page .countdown-section {
+  display: none;
+}
+
+.date-reveal-page.date-revealed .countdown-section {
+  display: flex !important;
+
+  position: absolute !important;
+  top: 61%;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 100%;
+  margin: 0 !important;
+  padding: 0 15px !important;
+
+  justify-content: center;
+  background: transparent !important;
+  background-image: none !important;
+}
+
+/* KEEP COUNTDOWN BACKGROUND TRANSPARENT */
+
+.date-reveal-page .countdown-paper {
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* MOBILE ADJUSTMENTS */
+
+@media (max-width: 600px) {
+
+  .date-reveal-page .date-heading {
+    top: 14% !important;
+  }
+
+  .date-reveal-page .scratch-card {
+    width: 77%;
+    height: clamp(185px, 27vh, 220px);
+  }
+
+  .date-reveal-page.date-revealed .scratch-card {
+    top: 29% !important;
+  }
+
+  .date-reveal-page.date-revealed .countdown-section {
+    top: 61%;
+  }
+}
+
+
+/* =================================
+   SHALIMA CELEBRATION PAGE
+================================= */
+
+.shalima-content {
+  width: 86%;
+  max-width: 400px;
+  margin: auto;
+  padding: 35px 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
+  color: #71352e;
+}
+
+.shalima-top-ornament,
+.shalima-bottom-ornament {
+  color: #9c7040;
+  font-size: 25px;
+  letter-spacing: 5px;
+}
+
+.shalima-eyebrow {
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  margin: 24px 0 8px;
+}
+
+.shalima-content h2 {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: clamp(32px, 8vw, 42px);
+  font-style: italic;
+  font-weight: 500;
+  margin: 0;
+}
+
+.shalima-divider {
+  color: #a47b49;
+  font-size: 24px;
+  margin: 15px 0 20px;
+  letter-spacing: 5px;
+}
+
+/* DATE */
+
+.shalima-date {
+  width: 175px;
+  min-height: 155px;
+
+  border: 1px solid #b38a50;
+  outline: 1px solid rgba(179, 138, 80, 0.5);
+  outline-offset: 5px;
+
+  background: rgba(255, 241, 213, 0.35);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  margin: 10px 0 25px;
+}
+
+.shalima-date span {
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.shalima-date strong {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 65px;
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+/* INTRO */
+
+.shalima-intro {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 17px;
+  line-height: 1.6;
+  margin: 5px 0 25px;
+}
+
+/* TIME CARDS */
+
+.shalima-timings {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+
+.shalima-time-card {
+  min-height: 125px;
+
+  border: 1px solid #b58a53;
+  background: rgba(255, 241, 213, 0.48);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  gap: 7px;
+}
+
+.time-icon {
+  font-size: 23px;
+  color: #9b6c3d;
+}
+
+.time-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.shalima-time-card strong {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 27px;
+  font-weight: 500;
+}
+
+/* CLOSING */
+
+.bottom-divider {
+  margin: 27px 0 10px;
+}
+
+.shalima-closing {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 17px;
+  font-style: italic;
+  line-height: 1.5;
+  margin: 8px 0 22px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .shalima-content {
+    width: 84%;
+    padding: 25px 0;
+  }
+
+  .shalima-eyebrow {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .shalima-date {
+    width: 160px;
+    min-height: 145px;
+  }
+
+  .shalima-intro {
+    font-size: 16px;
+  }
+
+  .shalima-time-card {
+    min-height: 115px;
+  }
+}
+
+
+/* =====================================
+   SHALIMA PAGE - MOBILE FRAME FIX
+===================================== */
+
+.functions-page {
+  min-height: 100svh;
+  height: auto;
+  box-sizing: border-box;
+  padding: 20px 0 25px;
+  overflow: visible;
+}
+
+.shalima-content {
+  box-sizing: border-box;
+  width: 86%;
+  padding: 10px 0;
+  margin: auto;
+}
+
+/* TOP DECORATION */
+
+.shalima-top-ornament,
+.shalima-bottom-ornament {
+  font-size: 21px;
+  line-height: 1.2;
+}
+
+/* EYEBROW AND HEADING */
+
+.shalima-eyebrow {
+  margin: 10px 0 5px;
+  font-size: 9px;
+  line-height: 1.3;
+}
+
+.shalima-content h2 {
+  font-size: clamp(28px, 7vw, 35px);
+  line-height: 1.1;
+  margin: 0;
+}
+
+/* DIVIDERS */
+
+.shalima-divider {
+  margin: 8px 0 12px;
+  font-size: 21px;
+}
+
+/* DATE BOX */
+
+.shalima-date {
+  width: 155px;
+  min-height: 125px;
+  margin: 5px 0 17px;
+}
+
+.shalima-date strong {
+  font-size: 57px;
+}
+
+/* INTRODUCTION */
+
+.shalima-intro {
+  font-size: 15px;
+  line-height: 1.4;
+  margin: 3px 0 17px;
+}
+
+/* GATHERING AND DINNER */
+
+.shalima-timings {
+  gap: 10px;
+}
+
+.shalima-time-card {
+  min-height: 90px;
+  gap: 4px;
+}
+
+.time-icon {
+  font-size: 19px;
+}
+
+.time-label {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.shalima-time-card strong {
+  font-size: 24px;
+}
+
+/* CLOSING MESSAGE */
+
+.bottom-divider {
+  margin: 15px 0 5px;
+}
+
+.shalima-closing {
+  font-size: 15px;
+  line-height: 1.35;
+  margin: 5px 0 12px;
+}
+
+/* SMALL MOBILE SCREENS */
+
+@media (max-height: 750px) {
+  .functions-page {
+    padding-top: 12px;
+    padding-bottom: 18px;
+  }
+
+  .shalima-content {
+    padding: 5px 0;
+  }
+
+  .shalima-date {
+    min-height: 115px;
+  }
+
+  .shalima-intro {
+    margin-bottom: 12px;
+  }
+
+  .shalima-time-card {
+    min-height: 82px;
+  }
+
+  .bottom-divider {
+    margin-top: 10px;
+  }
+}
+
+/* Narrower gathering and dinner cards */
+
+.shalima-timings {
+  width: 88%;
+  margin: 0 auto;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.shalima-time-card {
+  min-height: 90px;
+  padding: 8px 4px;
+  box-sizing: border-box;
+}
+
+/* Matching vintage gold ornaments */
+
+.time-icon {
+  width: 25px;
+  height: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #a47740;
+  font-size: 21px;
+  line-height: 1;
+}
+
+.dinner-icon {
+  font-size: 23px;
+  font-family: Georgia, serif;
+}
+
+@media (max-width: 600px) {
+  .shalima-timings {
+    width: 88%;
+    gap: 10px;
+  }
+
+  .shalima-time-card {
+    min-height: 85px;
+  }
+}
+
+
+/* FINAL THANK YOU & RSVP PAGE */
+
+.thankyou-eyebrow,
+.rsvp-heading {
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  color: #956b42;
+  margin: 12px 0;
+}
+
+.thankyou-divider {
+  color: #a47740;
+  font-size: 22px;
+  margin: 18px 0;
+}
+
+.rsvp-contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 85%;
+  max-width: 280px;
+  margin: 12px auto;
+}
+
+.rsvp-contacts a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+
+  padding: 12px;
+  text-decoration: none;
+
+  color: #71352e;
+  border: 1px solid #b58a53;
+  background: rgba(255, 241, 213, 0.35);
+}
+
+.rsvp-contacts a span {
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.rsvp-contacts a strong {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.thankyou-bottom-ornament {
+  margin-top: 20px;
+  color: #a47740;
+  font-size: 24px;
+}
+
+
+
+/* =====================================
+   FINAL THANK YOU PAGE - COMPLETE FIX
+===================================== */
+
+.thankyou-page {
+  min-height: 100svh;
+  height: auto;
+  padding: 25px 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  background-image: url('/thankyou-bg.png');
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.thankyou-content {
+  width: 80%;
+  max-width: 340px;
+  margin: 0 auto;
+  padding: 10px 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: #e8c58b;
+}
+
+/* TOP ORNAMENT */
+
+.thankyou-ornament,
+.thankyou-bottom-ornament {
+  font-size: 22px;
+  color: #d8b16f;
+  line-height: 1.2;
+}
+
+/* SMALL INTRODUCTION */
+
+.thankyou-eyebrow {
+  font-family: 'EB Garamond', serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 8px;
+  color: #d8b16f;
+}
+
+/* HEADING */
+
+.thankyou-content h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(39px, 10vw, 50px);
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 8px 0 15px;
+  color: #f0d29a;
+}
+
+/* MESSAGES */
+
+.thankyou-message {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 16px;
+  line-height: 1.4;
+  margin: 0 0 10px;
+  color: #e8cda0;
+}
+
+/* COUPLE NAMES */
+
+.thankyou-names {
+  font-family: 'Great Vibes', cursive;
+  font-size: 36px;
+  margin-top: 8px;
+  color: #edcc8e;
+}
+
+/* DIVIDER */
+
+.thankyou-divider {
+  font-size: 20px;
+  color: #d8b16f;
+  margin: 8px 0;
+}
+
+/* RSVP HEADING */
+
+.rsvp-heading {
+  font-family: 'EB Garamond', serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #d8b16f;
+  margin: 3px 0 12px;
+}
+
+/* CONTACT CARDS */
+
+.rsvp-contacts {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin: 0 auto;
+}
+
+.rsvp-contacts a {
+  min-width: 0;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+
+  padding: 11px 3px;
+
+  text-decoration: none;
+  color: #f0d29a;
+
+  background: rgba(112, 27, 32, 0.55);
+  border: 1px solid #b88b4e;
+  border-radius: 5px;
+}
+
+.rsvp-contacts a span {
+  font-family: 'EB Garamond', serif;
+  font-size: 14px;
+  letter-spacing: 1.5px;
+}
+
+.rsvp-contacts a strong {
+  font-family: 'EB Garamond', serif;
+  font-size: clamp(11px, 3vw, 14px);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* BOTTOM ORNAMENT */
+
+.thankyou-bottom-ornament {
+  margin-top: 13px;
+}
+
+/* =====================================
+   FIX ALL REVEAL ANIMATIONS
+===================================== */
+
+.thankyou-content .reveal-item {
+  opacity: 0;
+  transform: translateY(12px);
+
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+
+/* Reveal EVERY element */
+
+.thankyou-visible .reveal-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Sequential appearance */
+
+.thankyou-visible .reveal-item:nth-child(1) {
+  transition-delay: 0.1s;
+}
+
+.thankyou-visible .reveal-item:nth-child(2) {
+  transition-delay: 0.2s;
+}
+
+.thankyou-visible .reveal-item:nth-child(3) {
+  transition-delay: 0.3s;
+}
+
+.thankyou-visible .reveal-item:nth-child(4) {
+  transition-delay: 0.4s;
+}
+
+.thankyou-visible .reveal-item:nth-child(5) {
+  transition-delay: 0.5s;
+}
+
+.thankyou-visible .reveal-item:nth-child(6) {
+  transition-delay: 0.6s;
+}
+
+.thankyou-visible .reveal-item:nth-child(7) {
+  transition-delay: 0.7s;
+}
+
+.thankyou-visible .reveal-item:nth-child(8) {
+  transition-delay: 0.8s;
+}
+
+.thankyou-visible .reveal-item:nth-child(9) {
+  transition-delay: 0.9s;
+}
+
+.thankyou-visible .reveal-item:nth-child(10) {
+  transition-delay: 1s;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 380px) {
+  .thankyou-content {
+    width: 78%;
+  }
+
+  .thankyou-message {
+    font-size: 15px;
+  }
+
+  .thankyou-names {
+    font-size: 33px;
+  }
+
+  .rsvp-contacts {
+    gap: 6px;
+  }
+
+  .rsvp-contacts a {
+    padding: 10px 2px;
+  }
+}
+
+/* SHORT MOBILE SCREENS */
+
+@media (max-height: 700px) {
+  .thankyou-content {
+    transform: scale(0.88);
+  }
+}
+
+
+/* MINIMAL ROYAL THANK YOU DESIGN */
+
+.thankyou-ornament {
+  display: none;
+}
+
+.thankyou-bottom-ornament {
+  display: none;
+}
+
+.thankyou-divider {
+  width: 55px;
+  height: 1px;
+  background: #bd965c;
+  margin: 14px auto;
+  font-size: 0;
+}
+
+/* Small elegant detail above heading */
+
+.thankyou-content::before {
+  content: "✧";
+  color: #d8b16f;
+  font-size: 19px;
+  margin-bottom: 5px;
+}
+
+/* Match countdown boxes to scratch board */
+
+.date-reveal-page .countdown-box {
+  background: #E9CF9E !important;
+  border: 1px solid #B58A53;
+  box-shadow: none;
+}
+
+/* =========================================================
+   RESPONSIVE SYSTEM OVERRIDES
+   Preserve the original artwork and layout across devices.
+   Added after the existing styles to neutralize conflicting
+   older page-specific overrides without changing the design.
+========================================================= */
+
+:root {
+  color-scheme: light;
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+html {
+  width: 100%;
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body,
+#root {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+img,
+video,
+iframe,
+canvas {
+  max-width: 100%;
+}
+
+.wedding-site,
+.invitation-pages {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.invitation-pages {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+}
+
+.invitation-pages > section {
+  width: 100%;
+  flex: 0 0 auto;
+  min-width: 0;
+  margin: 0;
+}
+
+/* Portrait artwork stays proportional on wide screens. */
+.invitation-page,
+.couple-page,
+.formal-invitation,
+.date-reveal-page,
+.functions-page,
+.venue-page,
+.thankyou-page {
+  width: 100%;
+  min-height: 100svh;
+  height: auto;
+  margin: 0;
+  box-sizing: border-box;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* PAGE 1: MAIN INVITATION */
+
+.invitation-page {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(3.5rem, 8vh, 5.5rem) 1rem clamp(5rem, 10vh, 7rem);
+  overflow: hidden;
+  background: #27090b;
+}
+
+.invitation-page .invitation-bg-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.invitation-page .invitation-content {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  transform: none !important;
+  width: min(84%, 430px);
+  max-width: 430px;
+  margin: auto;
+  padding: 0;
+  gap: clamp(0.55rem, 1.8vh, 1.15rem);
+  z-index: 2;
+}
+
+.invitation-content h1.invitation-names {
+  width: 100%;
+  font-size: clamp(2.1rem, 8vw, 3.7rem);
+  line-height: 1.04;
+  margin: 0.35rem 0;
+}
+
+.invitation-content .person-name,
+.invitation-content .person-name2 {
+  max-width: 100%;
+  font-size: 1em !important;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.invitation-content .parent-name {
+  max-width: 100%;
+  font-size: clamp(0.7rem, 2.7vw, 0.9rem);
+  letter-spacing: clamp(0.03rem, 0.25vw, 0.08rem);
+  line-height: 1.4;
+}
+
+.invitation-content .ampersand {
+  font-size: 0.65em;
+  margin: 0.35rem 0;
+}
+
+.invitation-subtitle,
+.invitation-description {
+  max-width: 100%;
+  overflow-wrap: break-word;
+  font-size: clamp(0.62rem, 2.2vw, 0.9rem);
+  letter-spacing: clamp(0.08rem, 0.55vw, 0.2rem);
+  line-height: 1.7;
+  text-wrap: balance;
+}
+
+.bismillah {
+  max-width: 100%;
+  font-size: clamp(1.2rem, 5vw, 1.9rem);
+}
+
+.scroll-indicator {
+  bottom: clamp(1.25rem, 5vh, 3rem);
+  max-width: calc(100% - 2rem);
+  text-align: center;
+  font-size: clamp(0.55rem, 1.8vw, 0.7rem);
+  letter-spacing: clamp(0.1rem, 0.5vw, 0.2rem);
+}
+
+/* PAGE 2: THE COUPLE */
+
+.couple-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(1.5rem, 5vh, 3.5rem) 0;
+  overflow: visible;
+  background-color: #421a14;
+}
+
+.couple-paper {
+  width: min(88%, 520px);
+  max-width: 520px;
+  min-height: 0;
+  height: auto;
+  margin: auto;
+  padding: clamp(2rem, 6vh, 4rem) clamp(1rem, 5vw, 2rem) 2rem;
+}
+
+.couple-paper h2 {
+  max-width: 100%;
+  margin: 0 0 clamp(1rem, 3vh, 2rem);
+  font-size: clamp(1.8rem, 5vw, 2.75rem);
+}
+
+.couple-photos {
+  width: min(100%, 400px);
+  flex: 0 0 auto;
+  aspect-ratio: 1 / 1.12;
+}
+
+.portrait-image {
+  max-width: 39%;
+}
+
+.portrait-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.couple-frame-overlay {
+  display: block;
+  max-width: none;
+}
+
+.couple-names {
+  width: 100%;
+  flex-wrap: wrap;
+  gap: clamp(0.5rem, 3vw, 1.5rem);
+  margin-top: clamp(0.75rem, 2.5vh, 1.5rem) !important;
+  font-size: clamp(1.5rem, 5vw, 2.15rem);
+}
+
+.story-heading {
+  width: min(92%, 390px);
+  margin-top: clamp(1rem, 3vh, 1.75rem) !important;
+}
+
+.couple-story {
+  width: min(100%, 390px);
+  margin: 0.75rem auto 0 !important;
+  font-size: clamp(0.85rem, 2.5vw, 1rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.story-ornament {
+  margin-top: 1rem !important;
+}
+
+/* PAGE 3: FORMAL INVITATION */
+
+.formal-invitation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2.5rem, 7vh, 5rem) 1.25rem;
+  overflow: visible;
+  background-color: #4a1b14;
+}
+
+.formal-content {
+  width: min(100%, 430px);
+  max-width: 430px;
+  margin: auto;
+  gap: clamp(0.5rem, 2vh, 1.1rem);
+}
+
+.formal-content h2 {
+  margin: 0.5rem 0 0.75rem;
+  font-size: clamp(1.9rem, 6vw, 2.75rem);
+  line-height: 1.1;
+}
+
+.formal-blessing,
+.formal-message {
+  max-width: 100%;
+  margin: 0 0 0.6rem;
+  font-size: clamp(1rem, 3.5vw, 1.35rem);
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.formal-names {
+  max-width: 100%;
+  margin: 0.3rem 0 0.5rem;
+  font-size: clamp(1.8rem, 6vw, 2.75rem);
+  line-height: 1.2;
+  overflow-wrap: break-word;
+}
+
+/* PAGE 4: SCRATCH REVEAL + COUNTDOWN
+   The board is centered before scratching. After reveal it
+   returns to normal document flow, with countdown beneath it.
+   This avoids fixed-position clipping on short screens.
+*/
+
+.date-reveal-page {
+  position: relative !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-height: 100svh;
+  height: auto !important;
+padding: clamp(5rem, 11vh, 6rem) 0 clamp(2rem, 5vh, 3rem);
+  gap: 0;
+  overflow: hidden !important;
+  background-color: #5a2418;
+}
+
+.date-reveal-page .date-heading {
+  position: relative !important;
+  inset: auto !important;
+  left: auto !important;
+  top: auto !important;
+  transform: none !important;
+  width: min(88%, 420px);
+  margin: 0 auto;
+  text-align: center;
+  z-index: 3;
+}
+
+.date-reveal-page .date-heading h2 {
+  font-size: clamp(1.8rem, 7vw, 2.6rem);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.date-reveal-page .scratch-hint {
+  position: static !important;
+  width: 100%;
+  margin: 0.6rem auto 0;
+  padding: 0 0.5rem;
+  font-size: clamp(1rem, 3.8vw, 1.3rem);
+  line-height: 1.3;
+}
+
+.date-reveal-page .scratch-card {
+  position: relative !important;
+  inset: auto !important;
+  transform: none !important;
+  width: min(77%, 340px);
+  height: clamp(175px, 27vh, 225px);
+  min-height: 175px;
+  max-height: 225px;
+  flex: 0 0 auto;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 0;
+  z-index: 2;
+  transition: margin 0.75s ease, transform 0.75s ease;
+}
+
+.date-reveal-page .revealed-date {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 1rem;
+  gap: clamp(0.4rem, 1.5vh, 0.8rem);
+  border-radius: 0;
+  background: #e9cf9e;
+}
+
+.date-reveal-page .revealed-date-label {
+  font-size: clamp(0.7rem, 2.8vw, 1rem);
+  letter-spacing: clamp(0.08rem, 0.5vw, 0.18rem);
+  line-height: 1.4;
+}
+
+.date-reveal-page .revealed-date strong {
+  max-width: 100%;
+  font-size: clamp(1.7rem, 7vw, 2.8rem);
+  line-height: 1.1;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.date-reveal-page .revealed-date-ornament {
+  font-size: clamp(1rem, 4vw, 1.45rem);
+}
+
+.date-reveal-page .pashmina-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  z-index: 2;
+}
+
+/* After reveal: board moves upward and countdown follows it. */
+.date-reveal-page.date-revealed .scratch-card {
+  position: relative !important;
+  inset: auto !important;
+  transform: none !important;
+  margin: clamp(1rem, 3vh, 1.5rem) auto 0;
+}
+
+.date-reveal-page .countdown-section,
+.date-reveal-page.date-revealed .countdown-section {
+  display: flex !important;
+  position: relative !important;
+  inset: auto !important;
+  transform: none !important;
+  width: 100%;
+  margin: clamp(1rem, 3vh, 1.5rem) auto 0 !important;
+  padding: 0 1rem !important;
+  justify-content: center;
+  align-items: center;
+  background: transparent !important;
+  background-image: none !important;
+}
+
+.date-reveal-page .countdown-paper {
+  width: min(100%, 340px);
+  max-width: 340px;
+  padding: 0.5rem 0 0;
+  margin: 0 auto;
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  text-align: center;
+}
+
+.date-reveal-page .countdown-paper h2 {
+  margin: 0.5rem 0 1rem;
+  font-size: clamp(1.35rem, 5vw, 1.8rem);
+  line-height: 1.2;
+}
+
+.date-reveal-page .countdown-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.25rem, 1.5vw, 0.5rem);
+}
+
+.date-reveal-page .countdown-box {
+  min-width: 0;
+  padding: clamp(0.35rem, 1.5vh, 0.6rem) 0.1rem;
+  background: #e9cf9e !important;
+  border: 1px solid #b58a53;
+  box-shadow: none;
+}
+
+.date-reveal-page .countdown-box strong {
+  display: block;
+  font-size: clamp(1.15rem, 5.5vw, 1.7rem);
+  line-height: 1.15;
+}
+
+.date-reveal-page .countdown-box span {
+  font-size: clamp(0.58rem, 2.2vw, 0.78rem);
+  line-height: 1.2;
+}
+
+.date-reveal-page .countdown-ornament,
+.date-reveal-page .countdown-bottom-ornament {
+  font-size: 1rem;
+}
+
+.date-reveal-page .petal-rain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* PAGE 5: SHALIMA CELEBRATION */
+
+.functions-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100svh;
+  height: auto;
+  padding: clamp(1.5rem, 5vh, 3rem) 0;
+  overflow: visible;
+  background-color: #4b170e;
+}
+
+.shalima-content {
+  width: min(86%, 440px);
+  max-width: 440px;
+  margin: auto;
+  padding: clamp(0.75rem, 2.5vh, 1.5rem) 0;
+  text-align: center;
+}
+
+.shalima-eyebrow {
+  max-width: 100%;
+  font-size: clamp(0.55rem, 2vw, 0.68rem);
+  letter-spacing: clamp(0.08rem, 0.5vw, 0.16rem);
+  line-height: 1.4;
+  text-wrap: balance;
+  
+}
+
+.shalima-content h2 {
+  max-width: 100%;
+  font-size: clamp(1.75rem, 7vw, 2.6rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.shalima-date {
+  width: clamp(9rem, 42vw, 11rem);
+  min-height: clamp(7.5rem, 25vh, 9.5rem);
+  flex: 0 0 auto;
+}
+
+.shalima-date span {
+  font-size: clamp(0.65rem, 2.4vw, 0.8rem);
+  letter-spacing: clamp(0.08rem, 0.5vw, 0.18rem);
+}
+
+.shalima-date strong {
+  font-size: clamp(3rem, 12vw, 4rem);
+}
+
+.shalima-intro,
+.shalima-closing {
+  max-width: 100%;
+  font-size: clamp(0.9rem, 3.5vw, 1.08rem);
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.shalima-timings {
+  width: min(90%, 360px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.4rem, 2vw, 0.75rem);
+  margin: 0 auto;
+}
+
+.shalima-time-card {
+  min-width: 0;
+  min-height: clamp(5.25rem, 15vh, 7rem);
+  padding: 0.5rem 0.25rem;
+  gap: 0.25rem;
+}
+
+.time-label {
+  font-size: clamp(0.55rem, 2vw, 0.7rem);
+  letter-spacing: clamp(0.05rem, 0.4vw, 0.12rem);
+}
+
+.shalima-time-card strong {
+  font-size: clamp(1.25rem, 5.5vw, 1.75rem);
+  white-space: nowrap;
+}
+
+/* PAGE 6: VENUE */
+
+.venue-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100svh;
+  height: auto;
+  padding: clamp(2rem, 6vh, 4rem) 0;
+  overflow: visible;
+  background-color: #4b170e;
+}
+
+.venue-content {
+  width: min(84%, 420px);
+  max-width: 420px;
+  margin: auto;
+  min-width: 0;
+}
+
+.venue-heading {
+  max-width: 100%;
+  margin: 0 0 clamp(1rem, 3vh, 1.5rem);
+  font-size: clamp(1.8rem, 6.5vw, 2.5rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.venue-name {
+  max-width: 100%;
+  font-size: clamp(1.55rem, 6vw, 2.1rem);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.venue-address {
+  max-width: 100%;
+  font-size: clamp(0.95rem, 3.5vw, 1.2rem);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.venue-map {
+  width: 100%;
+  height: clamp(125px, 23vh, 190px);
+  margin: 0 0 clamp(1rem, 3vh, 1.5rem);
+}
+
+.venue-map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.directions-button {
+  max-width: 100%;
+  padding: 0.65rem 1.4rem;
+  font-size: clamp(1rem, 3.5vw, 1.2rem);
+}
+
+.venue-closing {
+  max-width: 100%;
+  margin-top: 1rem;
+  font-size: clamp(0.9rem, 3vw, 1.05rem);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+/* FINAL PAGE: THANK YOU + RSVP */
+
+.thankyou-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100svh;
+  height: auto;
+  padding: clamp(2rem, 6vh, 4rem) 0;
+  overflow: visible;
+  background-color: #27090b;
+}
+
+.thankyou-content {
+  width: min(78%, 360px);
+  max-width: 360px;
+  margin: auto;
+  padding: 0.5rem 0;
+}
+
+.thankyou-content h2 {
+  margin: 0.5rem 0 1rem;
+  font-size: clamp(2.3rem, 9vw, 3.2rem);
+  line-height: 1.1;
+}
+
+.thankyou-message {
+  max-width: 100%;
+  margin: 0 0 0.75rem;
+  font-size: clamp(0.9rem, 3.3vw, 1.1rem);
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.thankyou-names {
+  max-width: 100%;
+  margin-top: 0.4rem;
+  font-size: clamp(1.9rem, 7vw, 2.4rem);
+}
+
+.thankyou-divider {
+  flex: 0 0 auto;
+  margin: 0.75rem auto;
+}
+
+.rsvp-heading {
+  max-width: 100%;
+  margin: 0.2rem 0 0.65rem;
+  font-size: clamp(0.62rem, 2.3vw, 0.75rem);
+  letter-spacing: clamp(0.08rem, 0.5vw, 0.18rem);
+  text-align: center;
+}
+
+.rsvp-contacts {
+  width: 100%;
+  max-width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.35rem, 2vw, 0.65rem);
+  margin: 0 auto;
+}
+
+.rsvp-contacts a {
+  min-width: 0;
+  padding: 0.65rem 0.2rem;
+}
+
+.rsvp-contacts a span {
+  font-size: clamp(0.72rem, 2.8vw, 0.9rem);
+}
+
+.rsvp-contacts a strong {
+  font-size: clamp(0.62rem, 2.6vw, 0.82rem);
+  white-space: nowrap;
+  letter-spacing: -0.02em;
+}
+
+/* Medium and large screens: retain the portrait artwork ratio
+   instead of stretching the invitation backgrounds sideways. */
+
+@media (min-width: 601px) {
+  .couple-page,
+  .formal-invitation,
+  .date-reveal-page,
+  .functions-page,
+  .venue-page,
+  .thankyou-page {
+    background-size: auto 100%;
+  }
+
+  .invitation-page .invitation-bg-image {
+    object-fit: contain;
+  }
+}
+
+@media (min-width: 900px) {
+  .invitation-content {
+    max-width: 450px;
+  }
+
+  .couple-paper {
+    max-width: 540px;
+  }
+
+  .formal-content {
+    max-width: 440px;
+  }
+
+  .shalima-content,
+  .venue-content {
+    max-width: 440px;
+  }
+}
+
+/* Small phones */
+
+@media (max-width: 360px) {
+  .invitation-page .invitation-content {
+    width: 82%;
+  }
+
+  .invitation-content h1.invitation-names {
+    font-size: clamp(1.9rem, 8vw, 2.25rem);
+  }
+
+  .couple-paper {
+    width: 90%;
+    padding-inline: 5%;
+  }
+
+  .date-reveal-page .scratch-card {
+    width: 80%;
+    height: 180px;
+    min-height: 180px;
+  }
+
+  .date-reveal-page .countdown-section {
+    padding-inline: 0.65rem !important;
+  }
+
+  .date-reveal-page .countdown-box strong {
+    font-size: 1.1rem;
+  }
+
+  .shalima-timings {
+    width: 94%;
+    gap: 0.35rem;
+  }
+
+  .shalima-time-card strong {
+    font-size: 1.15rem;
+  }
+
+  .rsvp-contacts a strong {
+    font-size: 0.58rem;
+  }
+}
+
+/* Landscape phones and short viewports: allow content to grow
+   and scroll instead of shrinking or clipping whole sections. */
+
+@media (max-height: 600px) and (orientation: landscape) {
+  .invitation-page,
+  .couple-page,
+  .formal-invitation,
+  .date-reveal-page,
+  .functions-page,
+  .venue-page,
+  .thankyou-page {
+    min-height: 100svh;
+    height: auto;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+
+  .couple-paper {
+    min-height: 0;
+    padding-top: 1.5rem;
+  }
+
+  .couple-photos {
+    max-width: 300px;
+  }
+
+  .date-reveal-page .scratch-card {
+    height: 170px;
+    min-height: 170px;
+    margin-block: 1.5rem;
+  }
+
+  .date-reveal-page.date-revealed .scratch-card {
+    margin-top: 1rem;
+  }
+
+  .shalima-content {
+    padding-block: 0.5rem;
+  }
+}
+
+/* Respect reduced-motion settings without hiding content. */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* Keep the text column inside each portrait artwork's safe area. */
+.invitation-page .invitation-content {
+  width: min(84%, 430px, 46svh);
+}
+
+.couple-paper {
+  width: min(88%, 520px, 56svh);
+}
+
+.formal-content {
+  width: min(100%, 430px, 56svh);
+}
+
+.date-reveal-page .date-heading {
+  width: min(88%, 420px, 58svh);
+}
+
+.date-reveal-page .scratch-card {
+  width: min(77%, 340px, 58svh);
+}
+
+.shalima-content {
+  width: min(86%, 440px, 53svh);
+}
+
+.venue-content {
+  width: min(84%, 420px, 53svh);
+}
+
+.thankyou-content {
+  width: min(78%, 360px, 56svh);
+}
+
+@media (max-width: 360px) {
+  .date-reveal-page .scratch-card {
+    width: min(80%, 340px, 58svh);
+  }
+}
+
+
+
+/* =========================================
+   PAGE 1 - MAIN INVITATION RESPONSIVE FIX
+========================================= */
+
+/* Make background cover the complete screen */
+
+.invitation-page {
+  width: 100%;
+  height: 100svh;
+  min-height: 620px;
+  overflow: hidden;
+  position: relative;
+  background: #27090b;
+}
+
+.invitation-bg-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Main content */
+
+.invitation-content {
+  position: absolute;
+  top: 48% !important;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: min(84%, 420px);
+  max-width: 420px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+  gap: clamp(7px, 1.4vh, 13px);
+
+  z-index: 2;
+}
+
+/* Arabic Bismillah */
+
+.bismillah {
+  font-size: clamp(19px, 5vw, 27px);
+  line-height: 1.6;
+}
+
+/* Top ornament */
+
+.top-ornament {
+  font-size: clamp(19px, 5vw, 25px);
+}
+
+/* Together with their families */
+
+.invitation-subtitle {
+  width: 100%;
+  max-width: 100%;
+
+  font-size: clamp(9px, 2.6vw, 12px);
+  letter-spacing: clamp(1px, 0.4vw, 2px);
+  line-height: 1.5;
+
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Bride and groom names */
+
+.invitation-content h1.invitation-names {
+  width: 100%;
+  max-width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  font-size: clamp(34px, 9vw, 48px);
+  line-height: 1.02;
+  margin: 3px 0;
+
+  text-align: center;
+}
+
+/* Both names exactly the same size */
+
+.invitation-content .person-name,
+.invitation-content .person-name2 {
+  display: block;
+  width: 100%;
+
+  font-size: 1em !important;
+  line-height: 1.05;
+  font-weight: 400;
+
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Father's names */
+
+.invitation-content .parent-name {
+  display: block;
+
+  width: 100%;
+  max-width: 100%;
+
+  font-size: clamp(10px, 2.8vw, 13px);
+  line-height: 1.4;
+  letter-spacing: 0.5px;
+
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+
+  margin-top: 3px;
+}
+
+/* Ampersand */
+
+.invitation-content .ampersand {
+  font-size: 0.6em;
+  margin: 4px 0;
+}
+
+/* Invitation message */
+
+.invitation-description {
+  font-size: clamp(9px, 2.6vw, 12px);
+  letter-spacing: clamp(1px, 0.4vw, 2px);
+  line-height: 1.7;
+}
+
+/* Bottom ornament */
+
+.bottom-ornament {
+  font-size: 22px;
+  margin-top: 2px;
+}
+
+/* Scroll indicator: move upwards */
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 19%;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: max-content;
+  max-width: 90%;
+
+  font-size: clamp(8px, 2.4vw, 10px);
+  letter-spacing: 2px;
+
+  z-index: 5;
+}
+
+/* Small phones */
+
+@media (max-width: 360px) {
+
+  .invitation-content {
+    width: 82%;
+    top: 47% !important;
+    gap: 7px;
+  }
+
+  .invitation-content h1.invitation-names {
+    font-size: clamp(32px, 9vw, 37px);
+  }
+
+  .invitation-content .parent-name {
+    font-size: 10px;
+    letter-spacing: 0.3px;
+  }
+
+  .scroll-indicator {
+    bottom: 17%;
+  }
+}
+
+/* Tablets and larger screens */
+
+@media (min-width: 600px) {
+
+  .invitation-content {
+    width: min(75%, 460px);
+  }
+
+  .scroll-indicator {
+    bottom: 12%;
+  }
+
+}
+
+
+
+/* =================================
+   FIRST PAGE - FULL SCREEN BACKGROUND
+================================= */
+
+.invitation-page {
+  position: relative !important;
+
+  width: 100vw !important;
+  max-width: none !important;
+  min-width: 100vw !important;
+
+  height: 100svh !important;
+  min-height: 620px;
+
+  margin-left: calc(50% - 50vw) !important;
+
+  padding: 0 !important;
+  overflow: hidden !important;
+
+  background: transparent !important;
+}
+
+/* Make the actual artwork fill the screen */
+
+.invitation-page .invitation-bg-image {
+  position: absolute !important;
+
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+
+  display: block !important;
+
+  width: 100% !important;
+  height: 100% !important;
+
+  max-width: none !important;
+  max-height: none !important;
+
+  object-fit: cover !important;
+  object-position: center center !important;
+
+  z-index: 1;
+}
+
+/* Keep invitation content above the artwork */
+
+.invitation-page .invitation-content {
+  z-index: 2;
+}
+
+.invitation-page .scroll-indicator {
+  z-index: 3;
+}
+
+/* PAGE 2 - MOVE CONTENT FURTHER UP */
+
+.couple-names {
+  margin-top: -25px !important;
+}
+
+.story-heading {
+  margin-top: 2px !important;
+}
+
+.couple-story {
+  margin-top: 3px !important;
+}
+
+.story-ornament {
+  margin-top: 5px !important;
+}
+
+@media (max-width: 600px) {
+  .couple-names {
+    margin-top: -30px !important;
+  }
+
+  .story-heading {
+    margin-top: 0 !important;
+  }
+
+  .couple-story {
+    margin-top: 2px !important;
+  }
+
+  .story-ornament {
+    margin-top: 4px !important;
+  }
+}
+
+/* MOVE COUPLE NAMES FURTHER UP */
+
+.couple-names {
+  margin-top: -55px !important;
+  position: relative;
+  z-index: 3;
+}
+
+@media (max-width: 600px) {
+  .couple-names {
+    margin-top: -65px !important;
+  }
+}
+
+
+/* PAGE 2 - OUR STORY SPACING */
+
+.story-heading {
+  margin-top: 22px !important;
+}
+
+.couple-story {
+  margin-top: 8px !important;
+}
+
+.story-ornament {
+  margin-top: 8px !important;
+}
+
+@media (max-width: 600px) {
+  .story-heading {
+    margin-top: 20px !important;
+  }
+
+  .couple-story {
+    margin-top: 8px !important;
+  }
+}
+
+.couple-names {
+  font-size: 1.70em !important;
+}
+
+@media (max-width: 600px) {
+  .couple-names {
+    font-size: 1.70em !important;
+  }
+}
+
+
+/* PAGE 4 - CORRECT SCRATCH BOARD POSITIONING */
+
+/* Keep the heading near the top */
+.date-reveal-page .date-heading {
+  top: 18% !important;
+}
+
+/* BEFORE REVEAL: centre the scratch board vertically */
+.date-reveal-page .scratch-card {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  margin: 0 !important;
+  transition: top 0.8s ease, transform 0.8s ease;
+}
+
+/* AFTER REVEAL: move the board upward */
+.date-reveal-page.date-revealed .scratch-card {
+  top: 38% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+}
+
+/* Countdown appears underneath the revealed board */
+.date-reveal-page.date-revealed .countdown-section {
+  top: 68% !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+}
+
+@media (max-width: 600px) {
+  .date-reveal-page .date-heading {
+    top: 18% !important;
+  }
+
+  .date-reveal-page .scratch-card {
+    top: 50% !important;
+  }
+
+  .date-reveal-page.date-revealed .scratch-card {
+    top: 38% !important;
+  }
+
+  .date-reveal-page.date-revealed .countdown-section {
+    top: 68% !important;
+  }
+}
+
+
+/* PAGE 4 - MOVE HEADING TEXT DOWN */
+
+.date-reveal-page .date-heading {
+  top: 23% !important;
+}
+
+@media (max-width: 600px) {
+  .date-reveal-page .date-heading {
+    top: 23% !important;
+  }
+}
+
+
+.date-reveal-page .scratch-card {
+  position: relative !important;
+  inset: auto !important;
+  transform: none !important;
+  width: min(77%, 340px);
+  height: clamp(175px, 27vh, 225px);
+  min-height: 175px;
+  max-height: 225px;
+  flex: 0 0 auto;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 0;
+  z-index: 2;
+  transition: margin 0.75s ease;
+}
+
+.date-reveal-page.date-revealed .scratch-card {
+  margin: 1.5rem auto 0 !important;
+}
+
+
+/* =========================================
+   PAGE 4 - CLEAN FINAL LAYOUT
+========================================= */
+
+.date-reveal-page {
+  position: relative !important;
+  width: 100% !important;
+  height: 100svh !important;
+  min-height: 620px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+
+  background-image: url('/date-bg.png') !important;
+  background-size: 100% 100% !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+
+/* HEADING AND SCRATCH INSTRUCTION */
+.date-reveal-page .date-heading {
+  position: absolute !important;
+  top: 18% !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+
+  width: 88% !important;
+  margin: 0 !important;
+  text-align: center !important;
+  z-index: 3;
+}
+
+.date-reveal-page .date-heading h2 {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: clamp(29px, 8vw, 38px);
+  line-height: 1.1;
+  font-style: italic;
+  font-weight: 500;
+  color: #71352e;
+}
+
+.date-reveal-page .scratch-hint {
+  position: static !important;
+  display: block;
+  width: 100%;
+  margin: 12px auto 0 !important;
+  padding: 0 !important;
+
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: clamp(18px, 4.5vw, 22px);
+  font-style: italic;
+  text-align: center;
+  color: #71352e;
+}
+
+/* SCRATCH CARD BEFORE REVEAL */
+.date-reveal-page .scratch-card {
+  position: absolute !important;
+  top: 57% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+
+  width: 77% !important;
+  max-width: 340px !important;
+  height: clamp(185px, 27vh, 220px) !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border-radius: 0 !important;
+  z-index: 2;
+
+  transition: top 0.8s ease, transform 0.8s ease;
+}
+
+/* SCRATCH CARD AFTER REVEAL */
+.date-reveal-page.date-revealed .scratch-card {
+  top: 42% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+}
+
+/* KEEP THE SCRATCH LAYER FITTED TO THE CARD */
+.date-reveal-page .pashmina-canvas {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  z-index: 2;
+  touch-action: none;
+}
+
+/* DATE INSIDE THE SCRATCH CARD */
+.date-reveal-page .revealed-date {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+
+  background: #e9cf9e;
+  text-align: center;
+  color: #71352e;
+}
+
+/* COUNTDOWN: HIDDEN BEFORE REVEAL */
+.date-reveal-page .countdown-section {
+  display: none !important;
+}
+
+/* COUNTDOWN: APPEARS BELOW THE REVEALED CARD */
+.date-reveal-page.date-revealed .countdown-section {
+  display: flex !important;
+  position: absolute !important;
+
+  top: 70% !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 12px !important;
+
+  justify-content: center;
+  align-items: center;
+  background: transparent !important;
+  background-image: none !important;
+}
+
+.date-reveal-page .countdown-paper {
+  width: 100%;
+  max-width: 340px;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* PRESERVE THE ORIGINAL COUNTDOWN BOX DESIGN */
+.date-reveal-page .countdown-box {
+  background: #e9cf9e !important;
+  border: 1px solid #b58a53 !important;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .date-reveal-page .date-heading {
+    top: 18% !important;
+  }
+
+  .date-reveal-page .scratch-card {
+    width: 77% !important;
+    height: clamp(185px, 27vh, 220px) !important;
+  }
+
+  .date-reveal-page.date-revealed .scratch-card {
+    top: 42% !important;
+  }
+
+  .date-reveal-page.date-revealed .countdown-section {
+    top: 70% !important;
+  }
+}
+
+/* SHORT SCREENS */
+@media (max-height: 650px) {
+  .date-reveal-page {
+    min-height: 560px !important;
+  }
+
+  .date-reveal-page .date-heading {
+    top: 14% !important;
+  }
+
+  .date-reveal-page .scratch-card {
+    height: 175px !important;
+  }
+}
+
+/* BEFORE REVEAL */
+.date-reveal-page .scratch-card {
+  position: absolute !important;
+  top: 57% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+
+  transition: top 0.8s ease !important;
+}
+
+/* AFTER REVEAL: MOVE STRAIGHT UP */
+.date-reveal-page.date-revealed .scratch-card {
+  top: 42% !important;
+  left: 50% !important;
+  transform: translate(-65%, -40%) !important;
+}
+
+.date-reveal-page.date-revealed .countdown-section {
+  top: 65% !important;
+}
+
+/* Move only the first line on the Shalima page */
+.functions-page .shalima-eyebrow {
+  position: relative !important;
+  top: 10px !important;
+}
+
+
+/* PAGE 6 - VENUE FINAL SPACING FIX */
+
+.venue-page {
+  padding: 1.5rem 0 !important;
+  overflow: visible !important;
+}
+
+.venue-page .venue-content {
+  width: min(82%, 380px, 53svh) !important;
+  margin: auto;
+  gap: 0;
+}
+
+.venue-page .venue-heading {
+  font-size: clamp(27px, 6vw, 34px) !important;
+  margin-bottom: 14px !important;
+  line-height: 1.1;
+}
+
+.venue-page .venue-pin {
+  width: 36px;
+  height: 36px;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.venue-page .venue-eyebrow {
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.venue-page .venue-name {
+  font-size: clamp(23px, 5.5vw, 29px) !important;
+  margin-bottom: 4px;
+}
+
+.venue-page .venue-address {
+  font-size: clamp(15px, 3.5vw, 17px) !important;
+  line-height: 1.35;
+  margin-bottom: 15px;
+}
+
+.venue-page .venue-map {
+  height: clamp(120px, 19vh, 155px) !important;
+  margin-bottom: 15px !important;
+}
+
+.venue-page .directions-button {
+  font-size: 16px !important;
+  padding: 9px 22px !important;
+}
+
+.venue-page .venue-closing {
+  font-size: 14px !important;
+  margin-top: 12px !important;
+  line-height: 1.3;
+}
+
+/* COUPLE PAGE - SMALL MOBILE ADJUSTMENT */
+@media screen and (max-width: 320px) {
+  .couple-names {
+    position: relative;
+    top: 8px;
+  }
+}
+
+
+
+/* PAGE 3 - TRUE COMPACT LAYOUT AT 320px */
+@media screen and (max-width: 340px) {
+  .formal-invitation {
+    padding: 12px 8%;
+  }
+
+  .formal-content h2 {
+    font-size: 30px !important;
+    margin: 8px 0 16px !important;
+  }
+
+  .formal-blessing {
+    font-size: 17px !important;
+    line-height: 1.25 !important;
+    margin-bottom: 12px !important;
+  }
+
+  .formal-message {
+    font-size: 17px !important;
+    line-height: 1.25 !important;
+    margin-bottom: 13px !important;
+  }
+
+  .formal-names {
+    font-size: 30px !important;
+    line-height: 1.05 !important;
+    margin-bottom: 10px !important;
+  }
+
+  .formal-family {
+    font-size: 14px !important;
+    line-height: 1.2 !important;
+  }
+}
+
+
+/* PAGE 3 - KEEP FAMILY DETAILS ABOVE THE FLOWERS */
+@media screen and (max-width: 340px) {
+  .formal-family {
+    position: relative;
+    top: -18px;
+    font-size: 13px !important;
+    line-height: 1.2 !important;
+    z-index: 2;
+  }
+}
+
+
+
+/* PAGE 6 - VENUE: FIT EVERYTHING INSIDE THE FRAME */
+@media screen and (max-width: 340px) and (max-height: 600px) {
+
+  .venue-page {
+    padding: 0 !important;
+    min-height: 568px !important;
+    height: 568px !important;
+    overflow: hidden !important;
+  }
+
+  .venue-page .venue-content {
+    width: 82% !important;
+    max-width: 280px !important;
+    padding: 0 !important;
+    margin: 0 auto !important;
+    gap: 0 !important;
+    transform: translateY(-3px);
+  }
+
+  .venue-page .venue-heading {
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    font-size: 23px !important;
+    line-height: 1.1 !important;
+    margin: 0 0 12px !important;
+    transform: none !important;
+  }
+
+  .venue-page .venue-pin {
+    width: 32px !important;
+    height: 32px !important;
+    font-size: 16px !important;
+    margin-bottom: 9px !important;
+  }
+
+  .venue-page .venue-eyebrow {
+    font-size: 10px !important;
+    margin: 0 0 4px !important;
+  }
+
+  .venue-page .venue-name {
+    font-size: 23px !important;
+    line-height: 1.1 !important;
+    margin: 0 0 3px !important;
+  }
+
+  .venue-page .venue-address {
+    font-size: 14px !important;
+    line-height: 1.25 !important;
+    margin: 0 0 12px !important;
+  }
+
+  .venue-page .venue-map {
+    width: 100% !important;
+    height: 105px !important;
+    margin: 0 0 12px !important;
+  }
+
+  .venue-page .directions-button {
+    font-size: 15px !important;
+    padding: 7px 19px !important;
+    gap: 8px !important;
+  }
+
+  .venue-page .venue-closing {
+    font-size: 12px !important;
+    line-height: 1.2 !important;
+    margin: 10px 0 0 !important;
+  }
+}
+
+
+
+/* PAGE 5 - SHALIMA: COMPACT 320px MOBILE LAYOUT */
+@media screen and (max-width: 340px) and (max-height: 600px) {
+  .functions-page {
+    padding: 6px 0 10px !important;
+    min-height: 568px;
+  }
+
+  .shalima-content {
+    width: 88% !important;
+    padding: 0 !important;
+  }
+
+  .functions-page .shalima-eyebrow {
+    top: 0 !important;
+    margin: 3px 0 2px !important;
+    font-size: 8px !important;
+    letter-spacing: 1px !important;
+    line-height: 1.2 !important;
+  }
+
+  .shalima-content h2 {
+    font-size: 27px !important;
+    line-height: 1.05 !important;
+  }
+
+  .shalima-date {
+    width: 135px !important;
+    min-height: 100px !important;
+    margin: 7px 0 12px !important;
+  }
+
+  .shalima-date span {
+    font-size: 10px !important;
+  }
+
+  .shalima-date strong {
+    font-size: 48px !important;
+  }
+
+  .shalima-intro {
+    font-size: 14px !important;
+    line-height: 1.3 !important;
+    margin: 2px 0 11px !important;
+  }
+
+  .shalima-timings {
+    width: 94% !important;
+    gap: 7px !important;
+  }
+
+  .shalima-time-card {
+    min-height: 72px !important;
+    padding: 4px 2px !important;
+    gap: 2px !important;
+  }
+
+  .time-icon {
+    font-size: 17px !important;
+  }
+
+  .time-label {
+    font-size: 8px !important;
+  }
+
+  .shalima-time-card strong {
+    font-size: 20px !important;
+  }
+
+  .shalima-closing {
+    font-size: 13px !important;
+    line-height: 1.25 !important;
+    margin: 6px 0 0 !important;
+  }
+}
+
+
+
+/* ALL PAGES - SLIGHTLY LARGER ON 390px PHONES */
+@media screen and (min-width: 341px) and (max-width: 420px)
+and (min-height: 700px) {
+
+  /* Page 1 */
+  .invitation-content {
+    scale: 1.05;
+  }
+
+  /* Page 2 */
+  .couple-paper {
+    scale: 1.05;
+  }
+
+  /* Page 3 */
+  .formal-content {
+    scale: 1.05;
+  }
+
+  /* Page 4 */
+  .date-heading,
+  .scratch-card,
+  .countdown-section {
+    scale: 1.02;
+  }
+
+  /* Page 5 */
+  .shalima-content {
+    scale: 1.05;
+  }
+
+  /* Page 6 */
+  .venue-content {
+    scale: 1.05;
+  }
+
+  /* Final page */
+  .thankyou-content {
+    scale: 1.05;
+  }
+}
+
+
+
+/* PAGE 1 - TABLET LAYOUT REFINEMENT */
+
+@media screen and (min-width: 601px) and (max-width: 1024px) {
+
+  .invitation-page {
+    height: 100svh !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    background: #27090b !important;
+  }
+
+  /* Fill the screen instead of leaving side bars */
+  .invitation-page .invitation-bg-image {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+  }
+
+  /* Center the complete invitation group */
+  .invitation-page .invitation-content {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+
+    width: 82% !important;
+    max-width: 490px !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+
+    gap: 12px !important;
+  }
+
+  .invitation-page .bismillah {
+    font-size: 30px !important;
+  }
+
+  .invitation-page .top-ornament,
+  .invitation-page .bottom-ornament {
+    font-size: 25px !important;
+  }
+
+  .invitation-page .invitation-subtitle,
+  .invitation-page .invitation-description {
+    font-size: 13px !important;
+    letter-spacing: 2.5px !important;
+    line-height: 1.7 !important;
+  }
+
+  .invitation-page .invitation-content h1.invitation-names {
+    font-size: 57px !important;
+    line-height: 1 !important;
+    margin: 4px 0 !important;
+  }
+
+  .invitation-page .invitation-content .parent-name {
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+  }
+
+  .invitation-page .invitation-content .ampersand {
+    margin: 3px 0 !important;
+  }
+
+  .invitation-page .scroll-indicator {
+    bottom: 5% !important;
+    font-size: 10px !important;
+  }
+}
+
+/* PAGE 1 - LARGER TABLET TYPOGRAPHY */
+
+@media screen and (min-width: 601px) and (max-width: 1024px) {
+
+  .invitation-page .bismillah {
+    font-size: 36px !important;
+  }
+
+  .invitation-page .top-ornament,
+  .invitation-page .bottom-ornament {
+    font-size: 30px !important;
+  }
+
+  .invitation-page .invitation-subtitle {
+    font-size: 16px !important;
+    letter-spacing: 3px !important;
+  }
+
+  .invitation-page .invitation-content h1.invitation-names {
+    font-size: 65px !important;
+  }
+
+  .invitation-page .invitation-content .parent-name {
+    font-size: 15px !important;
+  }
+
+  .invitation-page .invitation-description {
+    font-size: 16px !important;
+    letter-spacing: 3px !important;
+  }
+}
+
+
+
+/* PAGE 2 - FULL-WIDTH TABLET BACKGROUND */
+
+@media screen and (min-width: 601px) and (max-width: 1024px) {
+
+  .couple-page {
+    width: 100vw !important;
+    max-width: none !important;
+    margin-left: calc((100% - 100vw) / 2) !important;
+
+    min-height: 100svh !important;
+    padding: 0 !important;
+
+    background-size: 100% 100% !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+
+    overflow: hidden !important;
+  }
+
+  .couple-paper {
+    width: 100% !important;
+    max-width: 650px !important;
+    margin: 0 auto !important;
+  }
+}
+
+
+/* PAGE 2 - ENLARGED TABLET CONTENT */
+
+@media screen and (min-width: 601px) and (max-width: 1024px) {
+
+  .couple-paper {
+    transform: scale(1.22);
+    transform-origin: center center;
+  }
+
+  .couple-paper h2 {
+    font-size: 48px !important;
+  }
+
+  .couple-photos {
+    max-width: 470px !important;
+  }
+
+  .couple-names {
+    font-size: 42px !important;
+  }
+
+  .story-heading h3 {
+    font-size: 36px !important;
+  }
+
+  .couple-story {
+    max-width: 460px !important;
+    font-size: 19px !important;
+    line-height: 1.6 !important;
+  }
+
+  .story-ornament {
+    font-size: 28px !important;
+  }
+}
+
+
+
+/* PAGE 3 - SLIGHTLY SMALLER TABLET TYPOGRAPHY */
+
+@media screen and (min-width: 601px) and (max-width: 1024px) {
+
+  /* Fill tablet screen with the parchment artwork */
+  .formal-invitation {
+    width: 100vw !important;
+    min-height: 100svh !important;
+    margin-left: calc((100% - 100vw) / 2) !important;
+    padding: 35px 8% !important;
+
+    background-size: 100% 100% !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+  }
+
+  .formal-content h2 {
+    font-size: 49px !important;
+  }
+
+  .formal-blessing {
+    font-size: 27px !important;
+  }
+
+  .formal-message {
+    font-size: 25px !important;
+  }
+
+  .formal-names {
+    font-size: 47px !important;
+  }
+
+  .formal-family {
+    font-size: 18px !important;
+  }
+}
+
+
+
+
+/* PAGE 4 - FORCE LARGER SCRATCH BOARD ON TABLETS */
+
+/* PAGE 4 - MEDIUM SCRATCH BOARD ON TABLETS */
+
+@media screen and (min-width: 601px) and (max-width: 1024px) {
+
+  .date-reveal-page .scratch-card {
+    width: 55vw !important;
+    max-width: 440px !important;
+
+    height: 32vh !important;
+    min-height: 280px !important;
+
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+  }
+
+  .date-reveal-page .pashmina-canvas {
+    width: 100% !important;
+    height: 100% !important;
+  }
+}
+
+
+
+/* PAGE 4 - FORCE SCRATCH BOARD TO TRUE CENTRE */
+
+@media screen and (min-width: 601px) and (max-width: 1024px) {
+
+  .date-reveal-page .scratch-card {
+    position: absolute !important;
+
+    left: 0 !important;
+    right: 0 !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+
+    width: 55vw !important;
+    max-width: 440px !important;
+    height: 32vh !important;
+    min-height: 280px !important;
+
+    transform: translateY(-50%) !important;
+  }
+
+  /* Keep the board centred after revealing */
+  .date-reveal-page.date-revealed .scratch-card {
+    left: 0 !important;
+    right: 0 !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+
+    top: 46% !important;
+    transform: translateY(-50%) !important;
+  }
+}
+
+
+/* PAGE 4 - LARGER TABLET COUNTDOWN */
+
+@media screen and (min-width: 601px) and (max-width: 1024px) {
+
+  .date-reveal-page .countdown-section {
+    top: 60% !important;
+    width: 100% !important;
+  }
+
+  .date-reveal-page .countdown-paper {
+    max-width: 540px !important;
+    width: 90% !important;
+  }
+
+  .date-reveal-page .countdown-paper h2 {
+    font-size: 38px !important;
+    margin: 14px 0 22px !important;
+  }
+
+  .date-reveal-page .countdown-item {
+    min-width: 78px !important;
+    min-height: 78px !important;
+    padding: 12px !important;
+  }
+
+  .date-reveal-page .countdown-item strong {
+    font-size: 32px !important;
+  }
+
+  .date-reveal-page .countdown-item span {
+    font-size: 15px !important;
+  }
+}
+
+
+/* PAGE 5 - SHALIMA TABLET RESPONSIVENESS */
+
+@media screen and (min-width: 601px) and (max-width: 1024px) {
+
+  /* Make the background fill the tablet */
+  .functions-page {
+    width: 100vw !important;
+    margin-left: calc((100% - 100vw) / 2) !important;
+    min-height: 100svh !important;
+
+    background-size: 100% 100% !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+  }
+
+  /* Enlarge the complete content */
+  .shalima-content {
+    width: 86% !important;
+    max-width: 470px !important;
+    transform: scale(1.18);
+    transform-origin: center center;
+  }
+
+  .shalima-eyebrow {
+    font-size: 13px !important;
+    letter-spacing: 2.5px !important;
+  }
+
+  .shalima-content h2 {
+    font-size: 43px !important;
+  }
+
+  .shalima-date {
+    width: 185px !important;
+    min-height: 150px !important;
+  }
+
+  .shalima-date span {
+    font-size: 14px !important;
+  }
+
+  .shalima-date strong {
+    font-size: 68px !important;
+  }
+
+  .shalima-intro {
+    font-size: 19px !important;
+    line-height: 1.5 !important;
+  }
+
+  .shalima-timings {
+    width: 95% !important;
+    gap: 14px !important;
+  }
+
+  .shalima-time-card {
+    min-height: 115px !important;
+    padding: 10px !important;
+  }
+
+  .time-icon {
+    font-size: 26px !important;
+  }
+
+  .time-label {
+    font-size: 13px !important;
+  }
+
+  .shalima-time-card strong {
+    font-size: 31px !important;
+  }
+
+  .shalima-closing {
+    font-size: 19px !important;
+    line-height: 1.5 !important;
+  }
+}
+
+
+/* PAGE 6 - VENUE TABLET: BALANCED CONTENT SIZE */
+
+@media screen and (min-width: 601px) and (max-width: 1024px) {
+
+    /* Fill the complete tablet screen with the artwork */
+  .venue-page {
+    width: 100vw !important;
+    margin-left: calc((100% - 100vw) / 2) !important;
+    min-height: 100svh !important;
+
+    background-size: 100% 100% !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+  }
+
+  .venue-page .venue-content {
+    width: 78% !important;
+    max-width: 480px !important;
+    transform: scale(1.05);
+    transform-origin: center center;
+  }
+
+  .venue-page .venue-heading {
+    font-size: 39px !important;
+    margin-bottom: 17px !important;
+  }
+
+  .venue-page .venue-pin {
+    width: 45px !important;
+    height: 45px !important;
+    font-size: 21px !important;
+    margin-bottom: 12px !important;
+  }
+
+  .venue-page .venue-eyebrow {
+    font-size: 13px !important;
+  }
+
+  .venue-page .venue-name {
+    font-size: 33px !important;
+  }
+
+  .venue-page .venue-address {
+    font-size: 19px !important;
+    line-height: 1.4 !important;
+    margin-bottom: 17px !important;
+  }
+
+  .venue-page .venue-map {
+    height: 185px !important;
+    margin-bottom: 17px !important;
+  }
+
+  .venue-page .directions-button {
+    font-size: 19px !important;
+    padding: 10px 26px !important;
+  }
+
+  .venue-page .venue-closing {
+    font-size: 16px !important;
+    margin-top: 13px !important;
+  }
+}
+
+
+/* FINAL PAGE - THANK YOU TABLET LAYOUT */
+
+@media screen and (min-width: 601px) and (max-width: 1024px) {
+
+  /* Full tablet background */
+  .thankyou-page {
+    width: 100vw !important;
+    margin-left: calc((100% - 100vw) / 2) !important;
+    min-height: 100svh !important;
+
+    background-size: 100% 100% !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+  }
+
+  /* Enlarge and centre the content */
+  .thankyou-page .thankyou-content {
+    width: 82% !important;
+    max-width: 500px !important;
+    transform: scale(1.15);
+    transform-origin: center center;
+  }
+
+  .thankyou-ornament,
+  .thankyou-bottom-ornament {
+    font-size: 28px !important;
+  }
+
+  .thankyou-eyebrow,
+  .rsvp-heading {
+    font-size: 14px !important;
+    letter-spacing: 3px !important;
+  }
+
+  .thankyou-heading {
+    font-size: 55px !important;
+  }
+
+  .thankyou-message {
+    font-size: 21px !important;
+    line-height: 1.55 !important;
+    margin-bottom: 17px !important;
+  }
+
+  .thankyou-names {
+    font-size: 43px !important;
+    margin: 18px 0 !important;
+  }
+
+  .rsvp-contacts {
+    width: 100% !important;
+    gap: 12px !important;
+  }
+
+  .rsvp-contacts a {
+    min-height: 76px !important;
+    padding: 12px !important;
+  }
+
+  .rsvp-contacts a span {
+    font-size: 17px !important;
+  }
+
+  .rsvp-contacts a strong {
+    font-size: 16px !important;
+  }
+}
